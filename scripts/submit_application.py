@@ -91,10 +91,10 @@ def main():
     try:
         payload = build_payload()
         raw_body = canonical_payload_bytes(payload)
-        # signature = signature_header_value(raw_body)
-        # response = submit(raw_body, signature)
-        # receipt = response.get("receipt")
-        print(raw_body)
+        signature = signature_header_value(raw_body)
+        response = submit(raw_body, signature)
+        receipt = response.get("receipt")
+        print(receipt)
         return 0
     except Exception as exc:
         print(f"ERROR: {exc}", file=sys.stderr)
