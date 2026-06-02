@@ -1,0 +1,21 @@
+name: B12 Submission
+
+on:
+  workflow_dispatch:
+
+jobs:
+  submit:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Submit application payload
+        env:
+          B12_NAME: ${{ vars.B12_NAME }}
+          B12_EMAIL: ${{ vars.B12_EMAIL }}
+          B12_RESUME_LINK: ${{ vars.B12_RESUME_LINK }}
+          B12_SIGNING_SECRET: ${{ secrets.B12_SIGNING_SECRET }}
+        run: python3 scripts/submit_application.py
